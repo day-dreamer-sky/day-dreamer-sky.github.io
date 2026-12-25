@@ -1,77 +1,124 @@
 /* ==========================================================================
-   Modern HTML Base Stylesheet
+   Merged Editorial + Themeable Stylesheet (70ch Measure)
    ========================================================================== */
 
-/* 1. CSS Custom Properties (Theme Setup) */
 :root {
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-  
-  /* Light Theme Colors */
+
+  /* Light Theme (default) */
   --bg-color: #fcfcfc;
-  --text-color: #212529;
-  --heading-color: #0f172a;
-  --accent-color: #2563eb;
-  --border-color: #e2e8f0;
+  --surface-color: #f4f6f7;
+  --text-color: #2c3e50;
+  --heading-color: #1a252f;
+  --subheading-color: #34495e;
+  --muted-color: #7f8c8d;
+  --accent-color: #2980b9;
+  --accent-hover: #1c5980;
+  --border-color: #dcdde1;
+  --rule-color: #eaeaea;
   --code-bg: #f1f5f9;
-  --quote-border: #3b82f6;
+  --quote-border: #3498db;
+  --scene-bg: #fff3cd;
+  --scene-border: #ffc107;
+  --scene-text: #2c3e50;
+  --summary-color: #2980b9;
+  --summary-hover: #1c5980;
 }
 
-/* Dark Theme Support (Automatic based on user system preference) */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.light-mode) {
     --bg-color: #0f172a;
+    --surface-color: #1e293b;
     --text-color: #cbd5e1;
     --heading-color: #f8fafc;
+    --subheading-color: #e2e8f0;
+    --muted-color: #94a3b8;
     --accent-color: #60a5fa;
+    --accent-hover: #93c5fd;
     --border-color: #334155;
+    --rule-color: #334155;
     --code-bg: #1e293b;
     --quote-border: #60a5fa;
+    --scene-bg: #2a2412;
+    --scene-border: #eab308;
+    --scene-text: #fef3c7;
+    --summary-color: #60a5fa;
+    --summary-hover: #93c5fd;
   }
 }
 
-
 body.dark-mode {
   --bg-color: #0f172a;
+  --surface-color: #1e293b;
   --text-color: #cbd5e1;
-  --primary-color: #60a5fa;
+  --heading-color: #f8fafc;
+  --subheading-color: #e2e8f0;
+  --muted-color: #94a3b8;
+  --accent-color: #60a5fa;
+  --accent-hover: #93c5fd;
   --border-color: #334155;
+  --rule-color: #334155;
   --code-bg: #1e293b;
+  --quote-border: #60a5fa;
+  --scene-bg: #2a2412;
+  --scene-border: #eab308;
+  --scene-text: #fef3c7;
+  --summary-color: #60a5fa;
+  --summary-hover: #93c5fd;
 }
 
-/* 2. Page & Layout Defaults */
+/* Base & Layout */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 body {
-  font-family: var(--font-sans);
-  font-size: 1.125rem; /* 18px base for optimal readability */
-  line-height: 1.7;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.8;
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 40px 20px;
   color: var(--text-color);
   background-color: var(--bg-color);
-  max-width: 70ch; /* ~70 characters per line for ideal reading length */
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem 1.5rem;
 }
 
-/* 3. Typography */
+/* Typography */
 h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
   line-height: 1.25;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
   font-weight: 700;
-  color: var(--text-color); /* Ensures headings shift to white/slate in dark mode */
-
 }
 
-h1 { font-size: 2.25rem; margin-top: 1em; }
-h2 { font-size: 1.75rem; }
-h3 { font-size: 1.35rem; }
+h1 {
+  font-size: 2.5em;
+  color: var(--heading-color);
+  text-align: center;
+  margin: 1em 0 30px;
+  border-bottom: 2px solid var(--rule-color);
+  padding-bottom: 15px;
+}
+
+h2 {
+  font-size: 1.8em;
+  color: var(--subheading-color);
+  margin-top: 40px;
+  border-left: 5px solid var(--quote-border);
+  padding-left: 15px;
+}
+
+h3 {
+  font-size: 1.4em;
+  color: var(--muted-color);
+  font-style: italic;
+  margin-top: 30px;
+}
 
 p {
-  margin-top: 0;
-  margin-bottom: 1.5rem;
+  margin: 0 0 1.2em;
+  text-align: justify;
 }
 
 a {
@@ -80,10 +127,11 @@ a {
 }
 
 a:hover {
+  color: var(--accent-hover);
   text-decoration: none;
 }
 
-/* 4. Lists & Blockquotes */
+/* Lists, Blockquotes & Dividers */
 ul, ol {
   padding-left: 1.5rem;
   margin-bottom: 1.5rem;
@@ -105,7 +153,90 @@ blockquote p:last-child {
   margin-bottom: 0;
 }
 
-/* 5. Code & Media Elements */
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--rule-color);
+  margin: 40px 0;
+}
+
+/* Collapsible Notes */
+details {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 15px 20px;
+  margin-bottom: 25px;
+}
+
+summary {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.1em;
+  cursor: pointer;
+  color: var(--summary-color);
+}
+
+summary:hover {
+  color: var(--summary-hover);
+}
+
+details p {
+  margin-top: 15px;
+  text-align: left;
+}
+
+/* Story & Media Components */
+.character-img {
+  float: right;
+  margin: 0 0 10px 15px;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.scene-block {
+  background-color: var(--scene-bg);
+  color: var(--scene-text);
+  border-left: 4px solid var(--scene-border);
+  padding: 15px 20px;
+  margin: 30px 0;
+  font-style: italic;
+}
+
+.media-container {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.media-container img {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.nav-link {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 10px 20px;
+  background-color: var(--accent-color);
+  color: #ffffff !important;
+  text-decoration: none;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  transition: background-color 0.3s;
+}
+
+.nav-link:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Code & Tables */
 code {
   font-family: var(--font-mono);
   font-size: 0.9em;
@@ -127,20 +258,6 @@ pre code {
   background: none;
 }
 
-img, video, iframe {
-  max-width: 100%;
-  height: auto;
-  border-radius: 6px;
-  margin: 1.5rem 0;
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid var(--border-color);
-  margin: 3rem 0;
-}
-
-/* 6. Tables */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -157,3 +274,5 @@ th {
   color: var(--heading-color);
   font-weight: 600;
 }
+
+
